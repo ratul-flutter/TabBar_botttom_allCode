@@ -258,7 +258,7 @@ class _tabBarPage extends State<tabBarPage> with SingleTickerProviderStateMixin{
 
 
         body: TabBarView(
-            controller: _tabController,
+            controller: _tabController, // TabBar_TabBarView connect _tabController
             children:[
               Container(
                 child: Column(
@@ -303,6 +303,7 @@ class _tabBarPage extends State<tabBarPage> with SingleTickerProviderStateMixin{
 
 
 
+
 /*-------------------- bottomNavigationBar/NavigationDestination ------------------------*/
 class bottomPage extends StatefulWidget {
   const bottomPage ({super.key});
@@ -313,8 +314,7 @@ class bottomPage extends StatefulWidget {
 }
 
 class _BottomPageWork extends State<bottomPage>{
-  int selectedIndex1 = 1;
-
+  int selectedIndex1 = 2;
   List<Widget> screensVariable = [
     Center(child: Text("Home Screen",)),
     Center(child: Text("Search Screen")),
@@ -340,13 +340,14 @@ class _BottomPageWork extends State<bottomPage>{
             label: "Profile",
           ),
         ],
-        // যে tab-এ click করা হয়েছে তার index save করো
+
+        // যে tab-এ click করা হয়েছে তার index save করো, push selectedIndex1
         onDestinationSelected: (int index){
           selectedIndex1 = index;
           setState(() {
 
           });
-        },
+        }
       ),
 
 
